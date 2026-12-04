@@ -9,14 +9,14 @@ touches:
   - package.nix
   - check-native-arm64.sh
   - README.md
-observed-commit: 9c70809
+observed-commit: cf9deb0
 ---
 
 # Program history import from shell-skills
 
 ## Observed state
 
-The Swift sources, tests, `Package.swift`, `package.nix`, `check-native-arm64.sh`, and `README.md` live at `commands/onepassword-dialog-watcher/` in `nhooey/shell-skills`, while this repository holds only skills, plans, and reports.
+The Swift sources, tests, `Package.swift`, `package.nix`, `check-native-arm64.sh`, and `README.md` live at `commands/onepassword-dialog-watcher/` in `nhooey/shell-skills`, while this repository holds the root Nix flake, `AGENTS.md`, skills, plans, and reports.
 
 ## Desired state
 

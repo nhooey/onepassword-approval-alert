@@ -1,5 +1,5 @@
 ---
-state: proposed
+state: implemented
 touches: []
 ---
 
@@ -7,7 +7,7 @@ touches: []
 
 ## Observed state
 
-The `nhooey/onepassword-approval-alert` repository is undeclared in the account's declarative configuration repository and absent on GitHub.
+The `nhooey/onepassword-approval-alert` repository is live on GitHub with public visibility, default branch `master`, and all six topics (`1password`, `launchd`, `macos`, `nix-darwin`, `nix-flake`, and `swift`).
 
 ## Desired state
 

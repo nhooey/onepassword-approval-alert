@@ -9,14 +9,14 @@ touches:
   - modules/darwin.nix
   - README.md
   - AGENTS.md
-observed-commit: 9c70809
+observed-commit: cf9deb0
 ---
 
 # Nix flake and nix-darwin launchd agent
 
 ## Observed state
 
-No `flake.nix`, `flake.lock`, or `modules/darwin.nix` exists in this repository.
+Root `flake.nix`, `flake.lock`, and `AGENTS.md` provide the Nix dev shell (`agent-skills-nix`) and formatter (`treefmt-nix`), but no `packages`, `darwinModules.default`, `modules/darwin.nix`, `package.nix`, or `README.md` exists yet.
 Because no login agent runs the alert, coding agents play `Antic-EncoreInfinitum` and `Text-Message-Acknowledgement-Exclamation` before commands that might trigger 1Password.
 
 ## Desired state
@@ -68,7 +68,7 @@ The launchd user agent provides the sole prompt sound: `AGENTS.md` and coding-ag
 
 ## Transition
 
-1. Author `flake.nix` and `flake.lock` following `nix-flakes` conventions, exposing packages, checks, formatter, and `darwinModules.default`.
+1. Extend `flake.nix` and `flake.lock` following `nix-flakes` conventions to expose `packages`, `checks`, and `darwinModules.default` alongside the existing dev shell and formatter.
 2. Implement `modules/darwin.nix` with the `services.onepassword-approval-alert` options and `launchd.user.agents.onepassword-approval-alert` configuration, plus a Nix module evaluation test in `checks`.
 3. Document the flake outputs and nix-darwin module in `README.md`.
 4. Remove the pre-command 1Password alert rule from `AGENTS.md` and agent briefs once the launchd agent is enabled via `darwin-rebuild switch`.

@@ -1,11 +1,11 @@
 # Working on this repository
 
 This repository holds the plans and Nix dev-shell setup for `onepassword-approval-alert`, a macOS Swift program that plays a sound when a 1Password approval prompt appears and another when it ends.
-Plans live under `agents/plans/`, and research reports live under `agents/reports/`.
+Plans live under `plans/`, and research reports live under `agents/reports/`.
 
 ## Layout
 
-- **`agents/plans/`:** declarative plan graph for moving the Swift program here, adding outcome alerts, and exposing a `nix-darwin` `launchd` user-agent module.
+- **`plans/`:** declarative plan graph for moving the Swift program here, adding outcome alerts, and exposing a `nix-darwin` `launchd` user-agent module.
 - **`agents/reports/`:** research notes on prompt sounds, outcome detection, and timeout estimation.
 - **`flake.nix`:** root Nix flake providing the formatter (`treefmt-nix`) and dev shell (`agent-skills-nix`).
 - **`skills-devshell/`:** isolated sub-flake invoked at runtime by the root dev shell to reconcile `.agents/skills/` without adding skill source inputs to the root `flake.lock`.
