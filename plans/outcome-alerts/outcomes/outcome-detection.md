@@ -8,10 +8,11 @@ touches:
   - Sources/OnePasswordDialogWatcherCore/Outcome.swift
   - Sources/OnePasswordDialogWatcherCore/Alerter.swift
   - Sources/OnePasswordDialogWatcherCore/LogSignals.swift
+  - Sources/OnePasswordDialogWatcherCore/Options.swift
   - Sources/onepassword-dialog-watcher/main.swift
   - Tests
   - README.md
-observed-commit: 9c70809
+observed-commit: 3c5f69e
 ---
 
 # Multi-signal prompt outcome classification
@@ -56,7 +57,7 @@ If [outcome observations](outcome-observations.md) reveal a log distinction betw
 
 ### Concurrent prompts and architecture
 
-- **Concurrent attribution:** each window ID tracks its own start time, state record, and verdict; because log entries lack window IDs, arrived log lines are assigned to the prompt closing at the next sample, or to the older prompt when two close together.
+- **Concurrent attribution:** each window ID tracks its own start time, state record, and verdict; because log entries lack window IDs, arrived log lines are assigned to the prompt closing on that poll sample (or the next sample when the log precedes window close), or to the older prompt when two close together.
 - **`Outcome.swift`:** defines the outcome model and one pure function mapping `(duration, close reason, resized flag, follow-up prompt, arrived log lines, timeout estimate)` to `(outcome, signal)`.
 - **`LogSignals.swift`:** contains a pure line-matching function and a file tailer that tracks byte offset, follows log rotation across `1Password_rCURRENT.log`, emits one stderr warning on open failure, and disables log reading cleanly; CLI flags `--log-file FILE` and `--no-log` override or disable the tailer.
 - **`Alerter`:** holds each ended prompt until its verdict resolves, triggers the corresponding outcome sound, updates consecutive-failure state, and appends to [the prompt history](../timeout/prompt-history.md).
@@ -64,7 +65,7 @@ If [outcome observations](outcome-observations.md) reveal a log distinction betw
 ### Checks
 
 - Pure `Outcome` tests cover every rule, rule priority when multiple match, and missing-signal fallbacks.
-- Stubbed-clock `Alerter` tests cover: `59.5 s` close playing timeout, `4 s` close with silent readable log playing success, `4 s` close with unreadable log recording `unknown`, `2 s` same-size retry playing failure without a prompt sound, and open prompts at `stop()` playing no sound.
+- Stubbed-clock `Alerter` tests cover: `59.5 s` close playing timeout, `4 s` close with silent readable log playing success, `4 s` close with unreadable log recording `unknown` and playing success, `2 s` same-size retry playing failure without a prompt sound, and open prompts at `stop()` playing no sound.
 - `LogSignals` tests cover rotation mid-prompt, missing file handling, and lines split across read chunks.
 - Repeating the [outcome-observations sitting](outcome-observations.md) with `--dry-run` prints the expected outcome for every scenario Neil triggered.
 

@@ -5,7 +5,7 @@ touches:
   - Sources/OnePasswordDialogWatcherCore/Alerter.swift
   - Tests
   - README.md
-observed-commit: 9c70809
+observed-commit: 3c5f69e
 ---
 
 # Shipped macOS default sounds

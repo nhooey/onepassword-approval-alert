@@ -8,7 +8,7 @@ touches:
   - Sources/OnePasswordDialogWatcherCore/ProcessEffects.swift
   - Tests
   - README.md
-observed-commit: 9c70809
+observed-commit: 3c5f69e
 ---
 
 # Sound flags and tick volume configuration
@@ -32,7 +32,7 @@ Because 1Password terminates unanswered prompts between 59.6 s and 60.0 s ([meas
 | `--tick-volume N` | sets the tick sound volume from `0` to `1` | `0.25` |
 | `--timeout-sound FILE` | a prompt ends at the timeout | [Shipped macOS default sounds](default-sounds.md) |
 
-- **Flag validation:** each sound flag takes a file path; an empty or missing value raises a usage error naming the flag, an unreadable sound file stops startup with exit `2`, and `--tick-volume` validates a numeric value in `0...1`.
+- **Flag validation:** each sound flag takes a file path; an empty or missing value raises a usage error naming the flag, an unreadable sound file stops startup with exit `2`, and `--tick-volume` validates a finite numeric value in `0...1` (raising a usage error naming the flag otherwise).
 - **Removed flags:** `--first-sound` and `--second-sound` are absent and rejected as unknown arguments with the standard usage error, since the tool is unreleased with one user.
 - **Help text:** `--help` prints all six sound flags with their default paths, `--tick-volume` with its default `0.25`, and a one-line trigger summary for each.
 - **No 60 s open-prompt alert:** the timeout sound and outcome model replace both the 60 s open-prompt sound and the second notification.
