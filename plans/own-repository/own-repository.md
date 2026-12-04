@@ -1,0 +1,24 @@
+---
+state: proposed
+needs:
+  - repository-declared
+  - move-with-history
+  - rename-to-approval-alert
+  - launchd-agent-module
+  - shell-skills-drops-watcher
+observed-commit: 9c70809
+---
+
+# Dedicated repository and package name
+
+## Observed state
+
+This repository holds only skill definitions under `.agents/` and `.claude/`, legacy plans under `agents/plans/`, and the baseline research report, [Alert sounds, prompt outcomes and the prompt timeout, measured on one Mac](../../agents/reports/2026-11-20-sounds-outcomes-and-timeout.md#the-program-today).
+The Swift program, `package.nix`, and `check-native-arm64.sh` reside in `nhooey/shell-skills` under `commands/onepassword-dialog-watcher/`, and coding agents run a manual copy or pre-command alert sounds.
+
+## Desired state
+
+- **Repository and history:** `nhooey/onepassword-approval-alert` on GitHub hosts the Swift program at its root with the commit history of `commands/onepassword-dialog-watcher/` from `nhooey/shell-skills`, so `git log --follow Package.swift` reaches `0babd60` "Sound an alert only while a 1Password approval dialog is up".
+- **Consistent naming:** the package, executable, Swift module, `package.nix`, `--help` output, stderr prefix, and `README.md` use `onepassword-approval-alert` (`OnePasswordApprovalAlertCore` in Swift) and refer to the dialog as a `prompt`, leaving zero matches from `git grep -i -e dialog-watcher -e DialogWatcher -- ':!plans' ':!agents/reports'`.
+- **Managed user agent:** the flake's `darwinModules.default` configures the program as a `launchd` user agent, and `launchctl print gui/$(id -u)/org.nixos.onepassword-approval-alert` reports it running after graphical login.
+- **Upstream retired:** `nhooey/shell-skills` omits the watcher package, its source directory, and its check, and its removal commit references `nhooey/onepassword-approval-alert`.
