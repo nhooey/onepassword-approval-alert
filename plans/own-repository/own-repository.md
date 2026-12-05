@@ -6,14 +6,14 @@ needs:
   - rename-to-approval-alert
   - launchd-agent-module
   - shell-skills-drops-watcher
-observed-commit: cf9deb0
+observed-commit: 3c5f69e
 ---
 
 # Dedicated repository and package name
 
 ## Observed state
 
-This repository is live on GitHub and holds the root Nix flake (`flake.nix`, `skills-devshell/`), `AGENTS.md`, skill definitions under `.agents/` and `.claude/`, plans under `plans/`, and the baseline research report, [Alert sounds, prompt outcomes and the prompt timeout, measured on one Mac](../../agents/reports/2026-11-20-sounds-outcomes-and-timeout.md#the-program-today).
+This repository is live on GitHub and holds the root Nix flake (`flake.nix`, `skills-devshell/`), `AGENTS.md`, tracked skill preferences under `.agents/skills/`, plans under `plans/`, and the baseline research report, [Alert sounds, prompt outcomes and the prompt timeout, measured on one Mac](../../agents/reports/2026-11-20-sounds-outcomes-and-timeout.md#the-program-today).
 The Swift program, `package.nix`, and `check-native-arm64.sh` reside in `nhooey/shell-skills` under `commands/onepassword-dialog-watcher/`, and coding agents run a manual copy or pre-command alert sounds.
 
 ## Desired state

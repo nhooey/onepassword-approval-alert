@@ -2,7 +2,7 @@
 state: proposed
 touches:
   - agents/reports
-observed-commit: 9c70809
+observed-commit: 3c5f69e
 ---
 
 # Empirical prompt outcome observations
@@ -16,18 +16,18 @@ In `nhooey/shell-skills`, `onepassword-dialog-watcher --dry-run` prints timestam
 ## Desired state
 
 - **Observed-outcomes report:** `agents/reports/<date>-prompt-outcomes-observed.md` records a table correlating each interactive prompt case against observed window events (`--dry-run`) and 1Password log lines, marking every one of the seven guesses confirmed or refuted.
-- **Questions settled for both an SSH signature and an `op` read:**
+- **Questions settled across an SSH signature (`op-ssh-agent`), an `op` read (`cli_integration`), and a 1Password SDK desktop-app integration read (`WithDesktopAppIntegration`):**
   - **Timeout close behavior:** whether the window closes on timeout and the delay relative to 1Password's log entry.
   - **In-window failures:** whether a wrong finger or wrong password changes window size, layer, or secondary windows.
   - **Prompt reappearance:** whether a failure or cancel spawns another prompt, after what delay, and with which window ID and dimensions.
-  - **Log signatures:** which log lines appear for cancel, failed Touch ID, and wrong password, and whether `op` logs match SSH logs.
+  - **Log signatures:** which log lines appear for cancel, failed Touch ID, and wrong password, and whether `op` and SDK desktop-app integration logs match SSH logs.
   - **launchd container access:** whether a throwaway `launchd` user agent reads 1Password's log directory without triggering a macOS privacy prompt.
   - **Optional prompt titles:** what window titles appear if Neil grants temporary Screen Recording permission during the sitting (without adding any permission request to the program).
 - **Synchronized detection rules:** [the outcome-detection node](outcome-detection.md) incorporates every finding before moving out of `proposed`.
 
 ## Transition
 
-1. Run `onepassword-dialog-watcher --dry-run` with timestamped output captured to a file while Neil performs each test case below for both an SSH signature and an `op` read:
+1. Run `onepassword-dialog-watcher --dry-run` with timestamped output captured to a file while Neil performs each test case below across an SSH signature, an `op` read, and a 1Password SDK desktop-app integration (`WithDesktopAppIntegration`) read:
 
 | Case | Action performed |
 | --- | --- |

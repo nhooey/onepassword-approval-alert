@@ -4,9 +4,10 @@ needs:
   - prompt-history
 touches:
   - Sources/OnePasswordDialogWatcherCore/TimeoutEstimator.swift
+  - Sources/OnePasswordDialogWatcherCore/Options.swift
   - Tests
   - README.md
-observed-commit: 9c70809
+observed-commit: 3c5f69e
 ---
 
 # Empirical prompt timeout estimator

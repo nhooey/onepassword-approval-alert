@@ -9,14 +9,14 @@ touches:
   - modules/darwin.nix
   - README.md
   - AGENTS.md
-observed-commit: cf9deb0
+observed-commit: 3c5f69e
 ---
 
 # Nix flake and nix-darwin launchd agent
 
 ## Observed state
 
-Root `flake.nix`, `flake.lock`, and `AGENTS.md` provide the Nix dev shell (`agent-skills-nix`) and formatter (`treefmt-nix`), but no `packages`, `darwinModules.default`, `modules/darwin.nix`, `package.nix`, or `README.md` exists yet.
+Root `flake.nix`, `flake.lock`, `skills-devshell/`, and `AGENTS.md` provide the Nix dev shell (`agent-skills-nix`) and formatter (`treefmt-nix`), with no `packages`, `darwinModules.default`, `modules/darwin.nix`, `package.nix`, or `README.md`.
 Because no login agent runs the alert, coding agents play `Antic-EncoreInfinitum` and `Text-Message-Acknowledgement-Exclamation` before commands that might trigger 1Password.
 
 ## Desired state
@@ -59,6 +59,7 @@ If `launchd-agent-module` lands before `alert-configuration`, the module maps on
 ### Single alert source for coding agents
 
 The launchd user agent provides the sole prompt sound: `AGENTS.md` and coding-agent briefs omit pre-command `Antic-EncoreInfinitum` and `Text-Message-Acknowledgement-Exclamation` alerts before push, fetch, `secretspec`, `op`, or SSH commands, leaving non-prompted commands silent and prompted commands audible once.
+This covers every `1Password`-owned approval prompt regardless of caller (`op-ssh-agent`, `op`, `secretspec`, or 1Password desktop-app integrations), while any local credential proxy's own non-1Password confirmation dialogs stay outside its scope.
 
 ### Checks
 
