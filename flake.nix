@@ -10,24 +10,6 @@
     };
 
     systems.url = "github:nix-systems/default";
-
-    # The builder library, not a skill: it provides the
-    # `flakeModules.devshellSkills` module that wires the dev-shell skill set
-    # in below. Skill sources live only in `skills-devshell/`'s lock, invoked
-    # at runtime by the dev shell so this root flake carries zero skill
-    # source inputs.
-    agent-skills-nix = {
-      url = "github:nhooey/agent-skills-nix";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        treefmt-nix.follows = "treefmt-nix";
-      };
-    };
-
-    treefmt-nix = {
-      url = "github:numtide/treefmt-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =
@@ -39,30 +21,27 @@
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = import systems;
 
+      # Partition development-only outputs (`checks`, `devShells`, `formatter`)
+      # into `./dev`, keeping dev-only inputs (`agent-skills-nix`,
+      # `declarative-plans`, `document-skills`, `treefmt-nix`) out of the root
+      # `flake.lock` for downstream consumers.
       imports = [
-        inputs.agent-skills-nix.flakeModules.devshellSkills
-        inputs.treefmt-nix.flakeModule
+        inputs.flake-parts.flakeModules.partitions
       ];
 
-      # numtide/devshell installs its launcher as $DEVSHELL_DIR/bin/<name>,
-      # so the name must not shadow `onepassword-approval-alert`.
-      agent-skills-nix.devshellSkills = {
-        name = "onepassword-approval-alert-dev";
+      partitionedAttrs = {
+        checks = "dev";
+        devShells = "dev";
+        formatter = "dev";
       };
 
-      perSystem =
-        { pkgs, ... }:
-        {
-          treefmt = {
-            projectRootFile = "flake.nix";
-            programs.nixfmt.enable = true;
-          };
-
-          devshells.default = {
-            packages = [
-              pkgs.git
-            ];
-          };
+      partitions.dev = {
+        extraInputsFlake = ./dev;
+        module = {
+          imports = [
+            ./dev/flake-module.nix
+          ];
         };
+      };
     };
 }
