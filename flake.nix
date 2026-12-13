@@ -43,5 +43,15 @@
           ];
         };
       };
+
+      perSystem =
+        { pkgs, lib, ... }:
+        {
+          packages = lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin rec {
+            onepassword-dialog-watcher = pkgs.callPackage ./package.nix { };
+            default = onepassword-dialog-watcher;
+            ssh-signing-wait = pkgs.callPackage ./ssh-signing-wait/package.nix { };
+          };
+        };
     };
 }

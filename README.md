@@ -31,3 +31,4 @@ Quick Access is told by its title when titles are readable, otherwise by its 550
 - `Sources/onepassword-dialog-watcher/`: the window list, the real `afplay` and `terminal-notifier`, and the poll loop.
 - `Tests/onepassword-dialog-watcher-tests/`: the core's tests, a plain executable, because nixpkgs' swiftpm has no XCTest runner on macOS; the alert commands are stub scripts.
 - `package.nix`: the Nix build, which runs the tests and puts `terminal-notifier` on the program's `PATH`.
+- `ssh-signing-wait/`: the `ssh` wrapper package (`packages.ssh-signing-wait`) and its bats test suite; see [`ssh-signing-wait/README.md`](ssh-signing-wait/README.md).
