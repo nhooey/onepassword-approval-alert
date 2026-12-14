@@ -5,15 +5,9 @@
 }:
 {
   imports = [
-    inputs.agent-skills-nix.flakeModules.devshellSkills
+    inputs.devshell.flakeModule
     inputs.treefmt-nix.flakeModule
   ];
-
-  # numtide/devshell installs its launcher as $DEVSHELL_DIR/bin/<name>,
-  # so the name must not shadow `onepassword-approval-alert`.
-  agent-skills-nix.devshellSkills = {
-    name = "onepassword-approval-alert-dev";
-  };
 
   perSystem =
     {
@@ -67,7 +61,10 @@
         programs.nixfmt.enable = true;
       };
 
+      # numtide/devshell installs its launcher as $DEVSHELL_DIR/bin/<name>,
+      # so the name must not shadow `onepassword-approval-alert`.
       devshells.default = {
+        name = "onepassword-approval-alert-dev";
         packages = [
           markdownSentencePerLinePkg
           plansPkg

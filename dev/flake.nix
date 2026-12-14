@@ -15,15 +15,6 @@
 
     dev-systems.url = "github:nix-systems/default";
 
-    agent-skills-nix = {
-      url = "github:nhooey/agent-skills-nix";
-      inputs = {
-        flake-parts.follows = "dev-flake-parts";
-        nixpkgs.follows = "dev-nixpkgs";
-        systems.follows = "dev-systems";
-      };
-    };
-
     declarative-plans = {
       url = "github:nhooey/declarative-plans";
       inputs = {
@@ -31,6 +22,11 @@
         nixpkgs.follows = "dev-nixpkgs";
         systems.follows = "dev-systems";
       };
+    };
+
+    devshell = {
+      url = "github:numtide/devshell";
+      inputs.nixpkgs.follows = "dev-nixpkgs";
     };
 
     document-skills = {

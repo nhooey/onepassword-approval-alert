@@ -3,7 +3,7 @@
 /.direnv/
 /.build/
 
-# Project-scope skill installs from the dev shell's reconcile startup hook.
+# Project-scope skill installs from `.agents/skills.yaml` reconciliation.
 # Symlinks into the Nix store, not source; per-project preferences stay tracked.
 /.agents/skills/*
 !/.agents/skills/*.preferences.md

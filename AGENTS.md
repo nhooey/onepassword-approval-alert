@@ -9,7 +9,7 @@ Plans live under `plans/`, and research reports live under `agents/reports/`.
 - **`agents/reports/`:** research notes on prompt sounds, outcome detection, and timeout estimation.
 - **`flake.nix`:** root Nix flake exposing `packages.default`, `packages.onepassword-dialog-watcher`, and `packages.ssh-signing-wait` on Darwin, with dev-only outputs partitioned into `dev/`.
 - **`ssh-signing-wait/`:** `ssh` wrapper script, shared approval-wait library, Nix package, and bats test suite.
-- **`skills-devshell/`:** isolated sub-flake invoked at runtime by the root dev shell to reconcile `.agents/skills/` without adding skill source inputs to the root `flake.lock`.
+- **`.agents/skills.yaml`:** project skill manifest reconciled via `nix run github:nhooey/agent-skills-nix#reconcile` (or automatically by `direnv`).
 
 ## Hygiene
 
@@ -27,4 +27,4 @@ There is no hosted CI.
 ## Dev shell
 
 Enter the dev shell with `nix develop` (or `direnv`).
-It provides `git` and reconciles the repository's skills into `.agents/skills/` from `skills-devshell/`.
+It provides `git`, `babashka`, `plans`, and `markdown-sentence-per-line`.
