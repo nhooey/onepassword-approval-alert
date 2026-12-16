@@ -16,7 +16,7 @@ observed-commit: 3c5f69e
 ## Observed state
 
 In `nhooey/shell-skills`, `onepassword-dialog-watcher` accepts `--first-sound` and `--second-sound`, firing the second sound and a second notification after a prompt remains open for 60 s.
-Because 1Password terminates unanswered prompts between 59.6 s and 60.0 s ([measured from its log](../../../agents/reports/2026-11-20-sounds-outcomes-and-timeout.md#what-1passwords-log-shows)), the 60 s alert fires right as the prompt closes or misses it altogether.
+Because 1Password terminates unanswered prompts between 59.6 s and 60.0 s ([measured from its log](../../../docs/research/2026-11-20-sounds-outcomes-and-timeout.md#what-1passwords-log-shows)), the 60 s alert fires right as the prompt closes or misses it altogether.
 
 ## Desired state
 

@@ -26,11 +26,11 @@ stdenvNoCC.mkDerivation {
   version = "0.1.0";
 
   src = lib.fileset.toSource {
-    root = ./.;
+    root = ../../ssh-signing-wait;
     fileset = lib.fileset.unions [
-      ./lib
-      ./ssh-signing-wait.sh
-      ./test
+      ../../ssh-signing-wait/bin
+      ../../ssh-signing-wait/lib
+      ../../ssh-signing-wait/tests
     ];
   };
 
@@ -45,7 +45,7 @@ stdenvNoCC.mkDerivation {
     runHook preInstall
     mkdir -p "$out/bin" "$out/lib/approval-wait" "$out/share/ssh-signing-wait/shim"
     cp "$src/lib/approval-wait.sh" "$out/lib/approval-wait/approval-wait.sh"
-    substitute "$src/ssh-signing-wait.sh" "$out/bin/ssh-signing-wait" \
+    substitute "$src/bin/ssh-signing-wait" "$out/bin/ssh-signing-wait" \
       --replace-fail '@approvalWaitLib@' "$out/lib/approval-wait/approval-wait.sh" \
       --replace-fail '@realSsh@' ${lib.escapeShellArg realSshBin} \
       --replace-fail '@runtimePath@' ${lib.escapeShellArg runtimePath}
@@ -58,10 +58,10 @@ stdenvNoCC.mkDerivation {
   doInstallCheck = true;
   installCheckPhase = ''
     runHook preInstallCheck
-    shellcheck -s sh -x -P "$src" "$src/lib/approval-wait.sh" "$src/ssh-signing-wait.sh"
+    shellcheck -s sh -x -P "$src" "$src/lib/approval-wait.sh" "$src/bin/ssh-signing-wait"
     SSH_SIGNING_WAIT_BIN_DIR="$out/bin" \
       SSH_SIGNING_WAIT_SHIM_DIR="$out/share/ssh-signing-wait/shim" \
-      bats --print-output-on-failure "$src/test/ssh-signing-wait.bats"
+      bats --print-output-on-failure "$src/tests/ssh-signing-wait.bats"
     runHook postInstallCheck
   '';
 

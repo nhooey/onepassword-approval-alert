@@ -20,7 +20,7 @@ observed-commit: 3c5f69e
 ## Observed state
 
 In `nhooey/shell-skills`, `onepassword-dialog-watcher` detects prompt open and close via `CGWindowListCopyWindowInfo`, emits no outcome classification, and reads no 1Password log files.
-[Alert sounds, prompt outcomes and the prompt timeout, measured on one Mac](../../../agents/reports/2026-11-20-sounds-outcomes-and-timeout.md#how-a-prompt-ends) documents which signals are known vs guessed, pending verification by [the outcome-observations sitting](outcome-observations.md).
+[Alert sounds, prompt outcomes and the prompt timeout, measured on one Mac](../../../docs/research/2026-11-20-sounds-outcomes-and-timeout.md#how-a-prompt-ends) documents which signals are known vs guessed, pending verification by [the outcome-observations sitting](outcome-observations.md).
 
 ## Desired state
 

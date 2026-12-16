@@ -1,7 +1,7 @@
 ---
 state: proposed
 touches:
-  - agents/reports
+  - docs/research
 observed-commit: 3c5f69e
 ---
 
@@ -9,13 +9,13 @@ observed-commit: 3c5f69e
 
 ## Observed state
 
-In [Alert sounds, prompt outcomes and the prompt timeout, measured on one Mac](../../../agents/reports/2026-11-20-sounds-outcomes-and-timeout.md#known-and-guessed), seven statements about prompt window behavior, retries, log accessibility from `launchd`, and `op` logging stand marked as guessed.
-No observed-outcomes report exists under `agents/reports/`.
+In [Alert sounds, prompt outcomes and the prompt timeout, measured on one Mac](../../../docs/research/2026-11-20-sounds-outcomes-and-timeout.md#known-and-guessed), seven statements about prompt window behavior, retries, log accessibility from `launchd`, and `op` logging stand marked as guessed.
+No observed-outcomes report exists under `docs/research/`.
 In `nhooey/shell-skills`, `onepassword-dialog-watcher --dry-run` prints timestamped 1Password window changes.
 
 ## Desired state
 
-- **Observed-outcomes report:** `agents/reports/<date>-prompt-outcomes-observed.md` records a table correlating each interactive prompt case against observed window events (`--dry-run`) and 1Password log lines, marking every one of the seven guesses confirmed or refuted.
+- **Observed-outcomes report:** `docs/research/<date>-prompt-outcomes-observed.md` records a table correlating each interactive prompt case against observed window events (`--dry-run`) and 1Password log lines, marking every one of the seven guesses confirmed or refuted.
 - **Questions settled across an SSH signature (`op-ssh-agent`), an `op` read (`cli_integration`), and a 1Password SDK desktop-app integration read (`WithDesktopAppIntegration`):**
   - **Timeout close behavior:** whether the window closes on timeout and the delay relative to 1Password's log entry.
   - **In-window failures:** whether a wrong finger or wrong password changes window size, layer, or secondary windows.
@@ -39,5 +39,5 @@ In `nhooey/shell-skills`, `onepassword-dialog-watcher --dry-run` prints timestam
 | Locked app | Lock 1Password first, then trigger a prompt |
 
 2. Copy the matching entries from `1Password_rCURRENT.log` beside each `--dry-run` trace and run a throwaway `launchd` job testing read access to 1Password's group-container log path.
-3. Write `agents/reports/<date>-prompt-outcomes-observed.md` confirming or refuting all seven guesses from the baseline report.
+3. Write `docs/research/<date>-prompt-outcomes-observed.md` confirming or refuting all seven guesses from the baseline report.
 4. Update [the outcome-detection node](outcome-detection.md) to reflect confirmed window and log behavior.

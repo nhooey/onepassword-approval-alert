@@ -1,14 +1,16 @@
 # Working on this repository
 
 This repository holds the plans and Nix dev-shell setup for `onepassword-approval-alert`, a macOS Swift program that plays a sound when a 1Password approval prompt appears and another when it ends.
-Plans live under `plans/`, and research reports live under `agents/reports/`.
+Plans live under `plans/`, and research reports live under `docs/research/`.
 
 ## Layout
 
 - **`plans/`:** declarative plan graph for moving the Swift program here, adding outcome alerts, and exposing a `nix-darwin` `launchd` user-agent module.
-- **`agents/reports/`:** research notes on prompt sounds, outcome detection, and timeout estimation.
+- **`docs/research/`:** research notes on prompt sounds, outcome detection, and timeout estimation.
+- **`nix/packages/`:** Nix package definitions (`default.nix` and `ssh-signing-wait.nix`).
+- **`scripts/`:** helper scripts (`check-native-arm64.sh`).
 - **`flake.nix`:** root Nix flake exposing `packages.default`, `packages.onepassword-dialog-watcher`, and `packages.ssh-signing-wait` on Darwin, with dev-only outputs partitioned into `dev/`.
-- **`ssh-signing-wait/`:** `ssh` wrapper script, shared approval-wait library, Nix package, and bats test suite.
+- **`ssh-signing-wait/`:** `ssh` wrapper script (`bin/ssh-signing-wait`), shared approval-wait library (`lib/approval-wait.sh`), and bats test suite (`tests/`).
 - **`.agents/skills.yaml`:** project skill manifest reconciled via `nix run github:nhooey/agent-skills-nix#reconcile` (or automatically by `direnv`).
 
 ## Hygiene

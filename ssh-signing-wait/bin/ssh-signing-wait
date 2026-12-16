@@ -156,7 +156,7 @@ fi
 
 if [ "$APPROVAL_WAIT_LIB" = "@""approvalWaitLib@" ]; then
   script_dir=$(dirname -- "$(canonical_path "$0")")
-  APPROVAL_WAIT_LIB="$script_dir/lib/approval-wait.sh"
+  APPROVAL_WAIT_LIB="$script_dir/../lib/approval-wait.sh"
 fi
 
 # shellcheck source=lib/approval-wait.sh

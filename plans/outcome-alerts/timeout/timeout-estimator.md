@@ -15,7 +15,7 @@ observed-commit: 3c5f69e
 ## Observed state
 
 In `nhooey/shell-skills`, `onepassword-dialog-watcher` hardcodes a 60 s open-prompt threshold.
-1Password's own log on Neil's Mac shows unanswered prompts clustering at a fixed ceiling (439 of 450 timed-out SSH prompts ended between 59.30 s and 60.00 s in [Alert sounds, prompt outcomes and the prompt timeout, measured on one Mac](../../../agents/reports/2026-11-20-sounds-outcomes-and-timeout.md#what-1passwords-log-shows)).
+1Password's own log on Neil's Mac shows unanswered prompts clustering at a fixed ceiling (439 of 450 timed-out SSH prompts ended between 59.30 s and 60.00 s in [Alert sounds, prompt outcomes and the prompt timeout, measured on one Mac](../../../docs/research/2026-11-20-sounds-outcomes-and-timeout.md#what-1passwords-log-shows)).
 
 ## Desired state
 

@@ -48,9 +48,9 @@
         { pkgs, lib, ... }:
         {
           packages = lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin rec {
-            onepassword-dialog-watcher = pkgs.callPackage ./package.nix { };
+            onepassword-dialog-watcher = pkgs.callPackage ./nix/packages/default.nix { };
             default = onepassword-dialog-watcher;
-            ssh-signing-wait = pkgs.callPackage ./ssh-signing-wait/package.nix { };
+            ssh-signing-wait = pkgs.callPackage ./nix/packages/ssh-signing-wait.nix { };
           };
         };
     };

@@ -13,7 +13,7 @@ observed-commit: 3c5f69e
 ## Observed state
 
 In `nhooey/shell-skills`, `onepassword-dialog-watcher` defaults `--first-sound` to `Antic-EncoreInfinitum.caf` and `--second-sound` to `Text-Message-Acknowledgement-Exclamation.caf`, with no failure, second-failure, or tick defaults.
-Measured contours and candidates live in [Alert sounds, prompt outcomes and the prompt timeout, measured on one Mac](../../../agents/reports/2026-11-20-sounds-outcomes-and-timeout.md#sounds).
+Measured contours and candidates live in [Alert sounds, prompt outcomes and the prompt timeout, measured on one Mac](../../../docs/research/2026-11-20-sounds-outcomes-and-timeout.md#sounds).
 
 ## Desired state
 

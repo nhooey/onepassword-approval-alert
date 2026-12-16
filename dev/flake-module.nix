@@ -53,7 +53,7 @@
               watcher = self'.packages.onepassword-dialog-watcher;
               terminalNotifier = pkgs.terminal-notifier;
             }
-            (builtins.readFile ../check-native-arm64.sh);
+            (builtins.readFile ../scripts/check-native-arm64.sh);
       };
 
       treefmt = {
