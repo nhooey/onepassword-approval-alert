@@ -25,6 +25,6 @@ The wrapper forwards all arguments, stdin, stdout, and exit codes unchanged to t
 ## Layout
 
 - `lib/approval-wait.sh`: reusable shell library for away detection, dialog-watcher check, prompt sound, machine-wide lock, waiter collation, notifications, and retry scheduling.
-- `ssh-signing-wait.sh`: the `ssh` wrapper script.
-- `test/ssh-signing-wait.bats`: bats test suite using a stub `ssh` and a fake clock.
-- `package.nix`: Nix package that installs `bin/ssh-signing-wait`, the `bin/ssh` and `share/ssh-signing-wait/shim/ssh` `PATH` shims, and `lib/approval-wait/approval-wait.sh`, and runs `shellcheck` and `bats`.
+- `bin/ssh-signing-wait`: the `ssh` wrapper script.
+- `tests/ssh-signing-wait.bats`: bats test suite using a stub `ssh` and a fake clock.
+- `../nix/packages/ssh-signing-wait.nix`: Nix package that installs `bin/ssh-signing-wait`, the `bin/ssh` and `share/ssh-signing-wait/shim/ssh` `PATH` shims, and `lib/approval-wait/approval-wait.sh`, and runs `shellcheck` and `bats`.

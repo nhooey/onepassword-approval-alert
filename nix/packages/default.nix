@@ -14,11 +14,11 @@ swiftPackages.stdenv.mkDerivation {
   version = "0.1.0";
 
   src = lib.fileset.toSource {
-    root = ./.;
+    root = ../..;
     fileset = lib.fileset.unions [
-      ./Package.swift
-      ./Sources
-      ./Tests
+      ../../Package.swift
+      ../../Sources
+      ../../Tests
     ];
   };
 

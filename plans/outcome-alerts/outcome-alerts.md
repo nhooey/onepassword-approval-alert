@@ -14,7 +14,7 @@ observed-commit: 3c5f69e
 
 ## Observed state
 
-This repository contains no Swift source files and holds the baseline research in [Alert sounds, prompt outcomes and the prompt timeout, measured on one Mac](../../agents/reports/2026-11-20-sounds-outcomes-and-timeout.md).
+This repository contains no Swift source files and holds the baseline research in [Alert sounds, prompt outcomes and the prompt timeout, measured on one Mac](../../docs/research/2026-11-20-sounds-outcomes-and-timeout.md).
 In `nhooey/shell-skills`, `commands/onepassword-dialog-watcher/` plays `--first-sound` (`Antic-EncoreInfinitum.caf`) when a prompt appears and `--second-sound` (`Text-Message-Acknowledgement-Exclamation.caf`) after 60 s, persists no history across runs, and tracks no prompt outcomes.
 
 ## Desired state
