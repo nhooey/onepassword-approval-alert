@@ -12,6 +12,8 @@ observed-commit: 3c5f69e
 
 # Outcome-driven prompt alerts
 
+Upgrade 1Password approval alerts from two fixed timers to outcome-driven sounds with a learned per-version prompt timeout.
+
 ## Observed state
 
 This repository contains no Swift source files and holds the baseline research in [Alert sounds, prompt outcomes and the prompt timeout, measured on one Mac](../../docs/research/2026-11-20-sounds-outcomes-and-timeout.md).
@@ -26,4 +28,12 @@ In `nhooey/shell-skills`, `commands/onepassword-dialog-watcher/` plays `--first-
 - **Dry-run trace:** `--dry-run` prints each ended prompt's duration, outcome, deciding signal, and active timeout estimate without playing audio.
 - **Explicit uncertainty:** indeterminate early closes record and print `unknown` and play the sound specified in [the outcome-detection node](outcomes/outcome-detection.md).
 - **1Password-scoped detection:** window and log monitoring cover `1Password`-owned prompts across any local caller, leaving non-1Password dialogs such as local credential-proxy confirmations out of scope.
-- **Independence from repository move:** every change targets paths relative to the Swift package root, whether applied in `nhooey/shell-skills` under `commands/onepassword-dialog-watcher/` or in `nhooey/onepassword-approval-alert` after [the repository migration](../own-repository/own-repository.md).
+- **Independence from repository move:** every change targets paths relative to the Swift package root, whether applied in `nhooey/shell-skills` under `commands/onepassword-dialog-watcher/` or in `nhooey/onepassword-approval-alert` after [the repository migration](../own-repository/_0-overview.md).
+
+### Check
+
+- All child leaves in `sounds/`, `timeout/`, and `outcomes/` are implemented and `nix flake check` passes.
+
+## Scope boundaries
+
+- **Non-Goals:** monitoring non-1Password dialogs or local credential-proxy confirmations.
