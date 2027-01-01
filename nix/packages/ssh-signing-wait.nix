@@ -1,68 +1,55 @@
 {
   lib,
-  stdenvNoCC,
-  bats,
-  coreutils,
-  gawk,
-  gnugrep,
-  gnused,
-  shellcheck,
+  makeWrapper,
+  swift,
+  swiftPackages,
+  swiftpm,
   terminal-notifier,
   realSsh ? null,
 }:
 
 let
   realSshBin = if realSsh == null then "" else "${realSsh}/bin/ssh";
-  runtimePath = lib.makeBinPath [
-    coreutils
-    gawk
-    gnugrep
-    gnused
-    terminal-notifier
-  ];
 in
-stdenvNoCC.mkDerivation {
+swiftPackages.stdenv.mkDerivation {
   pname = "ssh-signing-wait";
   version = "0.1.0";
 
   src = lib.fileset.toSource {
-    root = ../../ssh-signing-wait;
+    root = ../..;
     fileset = lib.fileset.unions [
-      ../../ssh-signing-wait/bin
-      ../../ssh-signing-wait/lib
-      ../../ssh-signing-wait/tests
+      ../../Package.swift
+      ../../Sources
+      ../../Tests
     ];
   };
 
-  nativeInstallCheckInputs = [
-    bats
-    shellcheck
+  nativeBuildInputs = [
+    makeWrapper
+    swift
+    swiftpm
   ];
 
-  dontBuild = true;
+  doCheck = true;
+  checkPhase = ''
+    runHook preCheck
+    "$(swiftpmBinPath)/ssh-signing-wait-tests"
+    runHook postCheck
+  '';
 
   installPhase = ''
     runHook preInstall
-    mkdir -p "$out/bin" "$out/lib/approval-wait" "$out/share/ssh-signing-wait/shim"
-    cp "$src/lib/approval-wait.sh" "$out/lib/approval-wait/approval-wait.sh"
-    substitute "$src/bin/ssh-signing-wait" "$out/bin/ssh-signing-wait" \
-      --replace-fail '@approvalWaitLib@' "$out/lib/approval-wait/approval-wait.sh" \
-      --replace-fail '@realSsh@' ${lib.escapeShellArg realSshBin} \
-      --replace-fail '@runtimePath@' ${lib.escapeShellArg runtimePath}
-    chmod u+x,go+rx "$out/bin/ssh-signing-wait"
+    mkdir -p "$out/bin" "$out/share/ssh-signing-wait/shim"
+    install -D "$(swiftpmBinPath)/ssh-signing-wait" "$out/bin/ssh-signing-wait"
+    wrapProgram "$out/bin/ssh-signing-wait" \
+      --prefix PATH : ${lib.makeBinPath [ terminal-notifier ]} \
+      --set SSH_SIGNING_WAIT_SELF_BIN "$out/bin/ssh-signing-wait" \
+      ${lib.optionalString (
+        realSsh != null
+      ) "--set SSH_SIGNING_WAIT_BAKED_REAL_SSH ${lib.escapeShellArg realSshBin}"}
     ln -s ssh-signing-wait "$out/bin/ssh"
     ln -s ../../../bin/ssh-signing-wait "$out/share/ssh-signing-wait/shim/ssh"
     runHook postInstall
-  '';
-
-  doInstallCheck = true;
-  installCheckPhase = ''
-    runHook preInstallCheck
-    shellcheck -s sh -x -P "$src" "$src/lib/approval-wait.sh" "$src/bin/ssh-signing-wait"
-    SSH_SIGNING_WAIT_BIN_DIR="$out/bin" \
-      SSH_SIGNING_WAIT_SHIM_DIR="$out/share/ssh-signing-wait/shim" \
-      bats --print-output-on-failure "$src/tests/ssh-signing-wait.bats"
-    runHook postInstallCheck
   '';
 
   meta = {

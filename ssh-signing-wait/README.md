@@ -24,7 +24,7 @@ The wrapper forwards all arguments, stdin, stdout, and exit codes unchanged to t
 
 ## Layout
 
-- `lib/approval-wait.sh`: reusable shell library for away detection, dialog-watcher check, prompt sound, machine-wide lock, waiter collation, notifications, and retry scheduling.
-- `bin/ssh-signing-wait`: the `ssh` wrapper script.
-- `tests/ssh-signing-wait.bats`: bats test suite using a stub `ssh` and a fake clock.
-- `../nix/packages/ssh-signing-wait.nix`: Nix package that installs `bin/ssh-signing-wait`, the `bin/ssh` and `share/ssh-signing-wait/shim/ssh` `PATH` shims, and `lib/approval-wait/approval-wait.sh`, and runs `shellcheck` and `bats`.
+- `../Sources/SshSigningWaitCore/`: pure-core SSH argument parsing, failure classification, waiter collation, real-`ssh` resolution, retry orchestration, file locking, and native macOS IOKit/CoreGraphics probes.
+- `../Sources/ssh-signing-wait/main.swift`: the `ssh` wrapper executable.
+- `../Tests/ssh-signing-wait-tests/`: Swift unit, concurrency, and `PATH`-shim integration tests.
+- `../nix/packages/ssh-signing-wait.nix`: Nix package that builds `ssh-signing-wait` from `Package.swift`, runs `ssh-signing-wait-tests`, and installs `bin/ssh-signing-wait`, `bin/ssh`, and `share/ssh-signing-wait/shim/ssh`.
