@@ -10,7 +10,8 @@ Plans live under `plans/`, and research reports live under `docs/research/`.
 - **`nix/packages/`:** Nix package definitions (`default.nix` and `ssh-signing-wait.nix`).
 - **`scripts/`:** helper scripts (`check-native-arm64.sh`).
 - **`flake.nix`:** root Nix flake exposing `packages.default`, `packages.onepassword-dialog-watcher`, and `packages.ssh-signing-wait` on Darwin, with dev-only outputs partitioned into `dev/`.
-- **`ssh-signing-wait/`:** `ssh` wrapper script (`bin/ssh-signing-wait`), shared approval-wait library (`lib/approval-wait.sh`), and bats test suite (`tests/`).
+- **`Sources/` and `Tests/`:** Swift packages for `onepassword-dialog-watcher` and `ssh-signing-wait` (`Package.swift`) with pure-core library targets and executable test suites.
+- **`ssh-signing-wait/README.md`:** usage and behaviour reference for `packages.ssh-signing-wait`.
 - **`.agents/skills.yaml`:** project skill manifest reconciled via `nix run github:nhooey/agent-skills-nix#reconcile` (or automatically by `direnv`).
 
 ## Hygiene
